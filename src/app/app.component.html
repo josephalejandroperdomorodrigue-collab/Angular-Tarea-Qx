@@ -1,0 +1,27 @@
+<!-- Vista del componente raíz: estructura y contenido que se muestra. -->
+<main>
+  <h1>🌱 Mi primera app Angular</h1>
+
+  <!-- Interpolación: muestra el valor de la variable "titulo". -->
+  <p>{{ titulo }}</p>
+
+  <label for="titulo">Editar título:</label>
+  <input id="titulo" name="titulo" type="text" [(ngModel)]="titulo">
+
+  <!-- Event binding: llama a cambiarTitulo() al hacer clic. -->
+  <button (click)="cambiarTitulo()">Cambiar título</button>
+
+  <!-- Enlaza el contador con el componente hijo y escucha su evento. -->
+  <app-saludo
+    [contador]="contador()"
+    (incrementar)="contadorActualizado($event)">
+  </app-saludo>
+
+  <button (click)="reiniciarContador()">Reiniciar contador</button>
+
+  @if (contador() >= 3) {
+    <p>🎉 ¡Has hecho clic 3 veces o más!</p>
+  }
+
+  <app-lista [elementos]="elementos"></app-lista>
+</main>

@@ -1,0 +1,7 @@
+section {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: var(--fondo-azul, #e3f2fd);
+  border-radius: 8px;
+  text-align: left;
+}
